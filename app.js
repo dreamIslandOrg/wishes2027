@@ -18,18 +18,30 @@ async function callApi(payload) {
 /* ---------- opening page ---------- */
 const video = $('heroVideo'), motion = $('motion');
 if (video && motion) {
-  let paused = reducedMotion;
+  const still = document.querySelector('#opening .media img'), poster = still.src;
+  let paused = reducedMotion, useLoop = false;
   const show = () => {
     motion.textContent = paused ? '▶' : 'Ⅱ';
     motion.setAttribute('aria-label', paused ? 'הפעלת הסרטון' : 'השהיית הסרטון');
   };
+  const play = () => {
+    if (paused) return;
+    if (useLoop) { still.src = 'assets/pool-loop.webp'; return; }
+    video.muted = true;
+    const p = video.play();
+    // Phones in battery-saving mode refuse to autoplay video, but still play an animated image.
+    if (p) p.catch(err => {
+      if (err.name !== 'NotAllowedError' || paused) return;
+      if (innerWidth < innerHeight) { useLoop = true; video.hidden = true; play(); }
+      else addEventListener('pointerup', () => video.play().catch(() => {}), { once: true });
+    });
+  };
+  const pause = () => { video.pause(); if (useLoop) still.src = poster; };
   if (paused) { video.autoplay = false; video.pause(); }
-  show();
-  motion.addEventListener('click', () => {
-    paused = !paused;
-    if (paused) video.pause(); else video.play().catch(() => {});
-    show();
-  });
+  show(); play();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  addEventListener('pageshow', e => { if (e.persisted) play(); });
+  motion.addEventListener('click', () => { paused = !paused; if (paused) pause(); else play(); show(); });
 }
 
 /* ---------- writing page ---------- */
