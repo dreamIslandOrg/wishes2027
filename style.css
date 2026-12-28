@@ -45,3 +45,12 @@
 .success .together{color:#8a6c3c;font-size:18px;font-weight:400}
 @media(max-width:760px){.year-display{font-size:clamp(92px,28vw,136px);line-height:1;margin-bottom:4px}.hero .topbar .year-label{letter-spacing:.12em}}
 @media(min-width:761px){.hero h1 span{font-size:.54em}}
+
+/* opening page: greeting above the year, new copy */
+.year-block{justify-self:end;text-align:center;direction:ltr}.year-block .year-display{text-align:center}
+.hny{font:600 clamp(24px,2.9vw,46px)/1.2 "Cinzel","Times New Roman",serif;letter-spacing:.08em;margin-right:-.08em;color:#f3dfb0;white-space:nowrap;text-shadow:0 2px 14px rgba(4,17,26,.6)}
+.hero h1{font-size:clamp(46px,5.2vw,84px)}.hero h1 span{font-size:1em;margin-top:0;line-height:1.15}
+.hero p{max-width:44ch}.hero .lead{font-size:20px;font-weight:400;line-height:1.55;color:#fff;margin-bottom:12px}
+@media(max-width:760px){.year-block{align-self:center}.hny{font-size:clamp(20px,6.4vw,30px)}.hero h1{font-size:clamp(34px,10vw,50px);margin-bottom:12px}.hero p{font-size:15px;line-height:1.6;max-width:34ch}.hero .lead{font-size:17px;line-height:1.5;max-width:30ch;margin-bottom:9px}}
+.hero p{text-wrap:balance;text-shadow:0 1px 8px rgba(4,17,26,.65)}
+@media(max-width:760px){.hero:after{background:linear-gradient(180deg,#0b203094 0%,#0b20301f 30%,#0b203099 56%,#0b2030ef 100%)}.year-block{margin-top:18px}}
