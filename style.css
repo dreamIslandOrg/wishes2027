@@ -34,3 +34,4 @@
 .policy a,.privacy a,.consent a{text-decoration:underline;text-underline-offset:3px}
 .success p b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 .reveal .state-link{margin-top:8px}
+@media(max-width:760px){.consent{font-size:14px}.consent input{width:22px;height:22px;margin:0}.privacy{font-size:13px;margin-right:32px}.field span{font-size:13px}.policy{font-size:14px}.policy summary{padding:14px 0}.back-link{font-size:14px;padding:8px 0;margin-bottom:4px}.reveal .close-reveal{min-height:44px;font-size:14px}}
