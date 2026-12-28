@@ -36,3 +36,12 @@
 .reveal .state-link{margin-top:8px}
 @media(max-width:760px){.consent{font-size:14px}.consent input{width:22px;height:22px;margin:0}.privacy{font-size:13px;margin-right:32px}.field span{font-size:13px}.policy{font-size:14px}.policy summary{padding:14px 0}.back-link{font-size:14px;padding:8px 0;margin-bottom:4px}.reveal .close-reveal{min-height:44px;font-size:14px}}
 .write-content h1,.write-content .intro{text-align:center}
+
+/* text and type changes, 28.12 */
+@font-face{font-family:"Cinzel";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+.hero h1,.success h2{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}.hero h1 span{font-weight:300;letter-spacing:-.02em}
+.year-display{font:600 clamp(130px,16.5vw,280px)/1 "Cinzel","Times New Roman",serif;letter-spacing:-.02em;padding:0;margin-bottom:0;-webkit-text-stroke:0;background:linear-gradient(180deg,#fff3cf 12%,#e8c87f 50%,#bd8f45 88%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 16px rgba(4,17,26,.55))}
+.hero-foot{justify-content:center}
+.success .together{color:#8a6c3c;font-size:18px;font-weight:400}
+@media(max-width:760px){.year-display{font-size:clamp(92px,28vw,136px);line-height:1;margin-bottom:4px}.hero .topbar .year-label{letter-spacing:.12em}}
+@media(min-width:761px){.hero h1 span{font-size:.54em}}

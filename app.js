@@ -62,13 +62,13 @@ if (form) {
     const fail = (msg, el) => { err.textContent = msg; if (el) el.focus(); };
     err.textContent = '';
     const address = email.value.trim(), domain = address.split('@').pop().toLowerCase();
-    if (!wish.value.trim()) return fail('כתבו משאלה לפני שנועלים.', wish);
+    if (!wish.value.trim()) return fail('כתבו משאלה לפני ששולחים.', wish);
     if (phone.value.trim() && !/^(\+?972|0)5\d{8}$/.test(phone.value.replace(/[\s\-()]/g, ''))) return fail('בדקו את מספר הטלפון שהקלדתם.', phone);
     if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/i.test(address)) return fail('בדקו את כתובת האימייל שהקלדתם.', email);
     if (typos[domain]) return fail('כתבתם ' + domain + '. אולי התכוונתם ל־' + typos[domain] + '?', email);
     if (!$('consent').checked) return fail('יש לסמן את האישור לשליחת המשאלה.', $('consent'));
 
-    btn.disabled = true; $('sealLabel').textContent = 'נועלים את המשאלה...';
+    btn.disabled = true; $('sealLabel').textContent = 'שומרים את המשאלה...';
     try {
       const r = await callApi({
         action: 'submit', id: submissionId, wish: wish.value.trim(), name: $('firstName').value.trim(),
@@ -81,7 +81,7 @@ if (form) {
     } catch (_) {
       fail('המשאלה עוד לא נשמרה. בדקו את החיבור לאינטרנט ולחצו שוב.');
     } finally {
-      btn.disabled = false; $('sealLabel').textContent = 'לנעול את המשאלה';
+      btn.disabled = false; $('sealLabel').textContent = 'לבקש משאלה';
     }
   });
 }
@@ -114,7 +114,7 @@ if (openBtn) {
       $('letterName').textContent = r.name ? r.name + ', מכתב לעצמי.' : 'מכתב לעצמי.';
       $('letterDate').textContent = r.date;
       openBtn.disabled = false;
-    } else if (r.code === 'early') state('עוד קצת סבלנות.', 'המשאלה שלכם נעולה ותיפתח ב־1 בדצמבר 2027.');
+    } else if (r.code === 'early') state('עוד קצת סבלנות.', 'המשאלה שלכם שמורה. נפתח אותה יחד רגע לפני השנה החדשה.');
     else state('לא מצאנו את המשאלה.', 'ייתכן שהקישור לא הועתק במלואו, או שהמשאלה כבר נמחקה לפי מדיניות הפרטיות.');
   }).catch(() => state('לא הצלחנו לטעון את המשאלה.', 'בדקו את החיבור לאינטרנט ורעננו את הדף.'));
 }
