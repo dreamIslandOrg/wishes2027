@@ -18,7 +18,7 @@ async function callApi(payload) {
 /* ---------- opening page ---------- */
 const video = $('heroVideo'), motion = $('motion');
 if (video && motion) {
-  const still = document.querySelector('#opening .media img'), poster = still.src;
+  const loopSource = document.querySelector('#opening .media source'), poster = loopSource.srcset;
   let paused = reducedMotion, useLoop = false;
   const show = () => {
     motion.textContent = paused ? '▶' : 'Ⅱ';
@@ -26,7 +26,7 @@ if (video && motion) {
   };
   const play = () => {
     if (paused) return;
-    if (useLoop) { still.src = 'assets/pool-loop.webp'; return; }
+    if (useLoop) { loopSource.srcset = 'assets/suites-loop.webp'; return; }
     video.muted = true;
     const p = video.play();
     // Phones in battery-saving mode refuse to autoplay video, but still play an animated image.
@@ -36,7 +36,7 @@ if (video && motion) {
       else addEventListener('pointerup', () => video.play().catch(() => {}), { once: true });
     });
   };
-  const pause = () => { video.pause(); if (useLoop) still.src = poster; };
+  const pause = () => { video.pause(); if (useLoop) loopSource.srcset = poster; };
   if (paused) { video.autoplay = false; video.pause(); }
   show(); play();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
